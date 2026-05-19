@@ -153,8 +153,12 @@ body {
 .img-container img,
 .phone-frame img,
 .analytics-card img {
-    opacity: 0;
     transition: opacity 0.8s ease-in-out;
+}
+
+/* Initially invisible only if parent is shimmer */
+.loading-shimmer img {
+    opacity: 0;
 }
 
 .img-container.loaded img,
