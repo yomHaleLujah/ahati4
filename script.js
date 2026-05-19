@@ -68,3 +68,33 @@ window.onclick = function (event) {
         modal.style.display = 'none';
     }
 }
+// Image Loading Effects
+document.addEventListener('DOMContentLoaded', () => {
+    const images = document.querySelectorAll('img');
+
+    images.forEach(img => {
+        // Find the nearest container that should have the shimmer
+        const container = img.closest('.phone-frame') || img.closest('.analytics-card') || img.closest('.profile-container');
+
+        if (container) {
+            container.classList.add('loading-shimmer');
+
+            // Handle image load
+            if (img.complete) {
+                handleImageLoad(img, container);
+            } else {
+                img.addEventListener('load', () => handleImageLoad(img, container));
+                img.addEventListener('error', () => {
+                    container.classList.remove('loading-shimmer');
+                    container.style.background = '#1a1a1a';
+                });
+            }
+        }
+    });
+
+    function handleImageLoad(img, container) {
+        container.classList.remove('loading-shimmer');
+        container.classList.add('loaded');
+        img.style.opacity = '1';
+    }
+});
