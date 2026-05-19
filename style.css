@@ -153,25 +153,8 @@ body {
 .img-container img,
 .phone-frame img,
 .analytics-card img {
-    transition: opacity 0.8s ease-in-out;
-}
-
-/* Initially invisible only if parent is shimmer */
-.loading-shimmer img {
-    opacity: 0;
-}
-
-.img-container.loaded img,
-.phone-frame.loaded img,
-.analytics-card.loaded img {
+    transition: none;
     opacity: 1;
-}
-
-.img-container.loaded,
-.phone-frame.loaded,
-.analytics-card.loaded {
-    background: transparent !important;
-    animation: none !important;
 }
 
 /* Phone Mockup */
