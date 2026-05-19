@@ -789,11 +789,18 @@ h1 strong {
 /* Responsive */
 @media (max-width: 900px) {
     h1 {
-        font-size: 2rem;
+        font-size: 2.2rem;
+        letter-spacing: -1px;
     }
 
     .hero-stats {
         gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .mini-stat {
+        flex: 1 1 200px;
+        padding: 1rem;
     }
 
     .mini-stat .value {
@@ -803,10 +810,47 @@ h1 strong {
     .analytics-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .value-card {
+        padding: 3rem 1.5rem;
+    }
+
+    .value-grid {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-stats {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mini-stat {
+        flex: none;
+        width: 100%;
+    }
+
+    .value-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 500px) {
     .analytics-grid {
         grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+        padding: 0 10px;
     }
 }
